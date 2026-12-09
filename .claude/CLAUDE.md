@@ -9,9 +9,10 @@ This file is the canonical operating guide for AI agents working in this reposit
 3. Read `MASTER_PLAN.md`, then run `plannable run-next` and load only the returned `plans/PART*_PLAN.ai.md` file.
 4. Read every relevant skill's `SKILL.md` before using that skill. Load only the supporting references needed for the active task.
 5. Generate other tabs for subagent from the table below and give it a self-contained brief.
-6. Implement only the active part's outcome. Do not edit unrelated files.
-7. Run the listed verification, record evidence, mark the part complete, and run `plannable verify`.
-8. Stop after reporting the completed part. Wait for another explicit `run-next` before starting another part.
+6. When Claude's 5-hour usage limit is reached, inherit the Neon Model High; once the 5-hour Claude usage limit resets, switch back to the Opus 5.5 model.
+7. Implement only the active part's outcome. Do not edit unrelated files.
+8. Run the listed verification, record evidence, mark the part complete, and run `plannable verify`.
+9. Stop after reporting the completed part. Wait for another explicit `run-next` before starting another part.
 
 ## Plannable Gate
 
@@ -59,7 +60,7 @@ For `dashboard-design`, the `references/` paths are relative to `.claude/skills/
 | Agent Name | Subagent | Model/Effort | Tasks Do |
 |---|---|---|---|
 | Nico Robin | `context-manager` | Opus 5.5/Low | Captures decisions, prepares concise briefs, maintains context across a long plan, and reports drift or missing information |
-| Luffy | `backend-architect` | Opus 5.5/Medium | Chooses API paradigms, service boundaries, data consistency, observability, and security architecture; produces design artifacts rather than implementation code |
+| Luffy | `backend-architect` | Opus 5.5/Medium | Handles all backend work: chooses API paradigms, service boundaries, data consistency, observability, and security architecture, and implements and tests backend code using the project's existing stack and `senior-backend` guidance |
 | Chopper| `database-architect` | Opus 5.5/Medium | Designs schemas, indexes, migrations, storage choices, and scaling plans; produces DDL or migration plans rather than application code |
 | Zoro | `frontend-developer` | Opus 5.5/Medium | Implements and tests frontend components, state, responsive behavior, and accessibility using the project's existing stack |
 | Sanji | `ui-ux-designer` | Opus 5.5/Medium | Reviews visual hierarchy, usability, responsive behavior, and accessibility with research-backed recommendations; reports findings and does not edit code |
@@ -71,7 +72,7 @@ The main coordinating thread owns the plan, dispatches one primary specialist, c
 Common routes:
 
 - **UI feature:** `ui-ux-pro-max` and `frontend-design` for direction; `senior-frontend` for implementation guidance; `frontend-developer` to implement; `ui-ux-designer` to review; `code-reviewer` for the final diff.
-- **Backend or data change:** `senior-backend` for implementation guidance; `backend-architect` and/or `database-architect` for design decisions. Neither architect definition is a backend implementation agent, so stop and ask the user to assign or define an implementation agent if the active part requires backend code.
+- **Backend or data change:** `senior-backend` for implementation guidance; `backend-architect` (Luffy) handles all backend design, implementation, and testing; `database-architect` (Chopper) for schema/migration design when needed; `code-reviewer` (Franky) for the final diff.
 - **Bug:** `debugger` to reproduce and isolate; the relevant implementation skill for the fix; `code-reviewer` to check the regression risk.
 - **Mobile feature:** `mobile-design` first, then `ui-ux-pro-max` when design direction is open; use `frontend-developer` for React Native work or the appropriate platform specialist if one is later added.
 - **Dashboard or data-heavy screen:** `dashboard-design` first, with `ui-ux-pro-max` when visual direction is open; `senior-frontend` for implementation guidance; `frontend-developer` to implement; `ui-ux-designer` to review; `code-reviewer` for the final diff.
